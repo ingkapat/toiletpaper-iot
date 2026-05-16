@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>สถานะกระดาษชำระ</title>
+
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 32px;
+      border-radius: 24px;
+      width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin-top: 0;
+    }
+    .bar {
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 18px;
+      margin-bottom: 16px;
+    }
+    .fill {
+      background: #22c55e;
+      height: 100%;
+      width: 0%;
+      transition: width 0.5s;
+    }
+    .label {
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    .time {
+      margin-top: 12px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>🚽 สถานะกระดาษชำระ</h1>
+
+    <div class="label">ม้วนที่ 1: <span id="p1">--</span>%</div>
+    <div class="bar"><div id="bar1" class="fill"></div></div>
+
+    <div class="label">ม้วนที่ 2: <span id="p2">--</span>%</div>
+    <div class="bar"><div id="bar2" class="fill"></div></div>
+
+    <div class="time">อัปเดตล่าสุด: <span id="updated">-</span></div>
+  </div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+  import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCJUJLeThAOpAW9iFzflNA6j_mhlAv2U8k",
+    authDomain: "toilet-paper-monitor-538e9.firebaseapp.com",
+    databaseURL: "https://toilet-paper-monitor-538e9-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "toilet-paper-monitor-538e9",
+    storageBucket: "toilet-paper-monitor-538e9.appspot.com",
+    messagingSenderId: "199584714811",
+    appId: "1:199584714811:web:df0d7860a795cddb2e8c1e"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const statusRef = ref(db, "status");
+
+  onValue(statusRef, (snapshot) => {
+    const data = snapshot.val();
+    if (!data) return;
+
+    // ค่าเปอร์เซ็นต์
+    document.getElementById("p1").innerText = data.roll1;
+    document.getElementById("p2").innerText = data.roll2;
+
+    document.getElementById("bar1").style.width = data.roll1 + "%";
+    document.getElementById("bar2").style.width = data.roll2 + "%";
+
+    // 🔥 แปลง timestamp → วันเวลาไทย
+    const d = new Date(data.updated);
+
+    const day = d.getDate();
+    const month = d.getMonth() + 1;
+    const year = d.getFullYear() + 543; // พ.ศ.
+    const hour = d.getHours().toString().padStart(2, "0");
+    const minute = d.getMinutes().toString().padStart(2, "0");
+
+    document.getElementById("updated").innerText =
+      `${day}/${month}/${year} ${hour}:${minute}`;
+  });
+</script>
+</body>
+</html>
