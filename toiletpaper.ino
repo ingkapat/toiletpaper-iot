@@ -13,8 +13,8 @@
 #define DATABASE_URL "https://toilet-paper-monitor-538e9-default-rtdb.asia-southeast1.firebasedatabase.app"
 
 /* ================= LINE ================= */
-#define LINE_TOKEN "5whHD4e0WESn+VCA3G0UKWl3hmZ+0XordO+Se7wHQRplRMVnaVKhub+y1WnxOYE2oVJVKj+HtGxlSEYgcG08P1QLPOh1hxn6OMsRrqk87n5dRQtTlW+mCwzGjVehtZ52tVN3kaMxfr4QFKeovYX+wgdB04t89/1O/w1cDnyilFU="
-#define LINE_USER_ID "U077f2583061e5a97d8928d15334a8928"
+#define LINE_TOKEN ""
+#define LINE_USER_ID ""
 #define LINE_API "https://api.line.me/v2/bot/message/push"
 
 /* ================= PIN ================= */
